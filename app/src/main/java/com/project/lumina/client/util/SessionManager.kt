@@ -1,10 +1,12 @@
 package com.project.lumina.client.util
 
 import android.app.Activity
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.util.Base64
+import android.widget.Toast
 import androidx.browser.customtabs.CustomTabsIntent
 import java.io.File
 import java.net.URLEncoder
@@ -121,7 +123,15 @@ class SessionManager(private val context: Context) {
             .setShowTitle(true)
             .build()
 
-        customTabsIntent.launchUrl(activity, Uri.parse(linkvertiseUrl))
+        try {
+            customTabsIntent.launchUrl(activity, Uri.parse(linkvertiseUrl))
+        } catch (_: ActivityNotFoundException) {
+            Toast.makeText(
+                activity,
+                "Install or enable a browser, then reopen the app to sign in.",
+                Toast.LENGTH_LONG
+            ).show()
+        }
         activity.finish()
     }
 
